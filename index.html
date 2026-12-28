@@ -2,831 +2,882 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kalyani Landge | Software Developer Portfolio</title>
-<meta name="description" content="Kalyani Landge - Information Technology Engineering Student and Aspiring Software Developer. Explore my skills, projects and education.">
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --bg: #080b16;
-  --card: #111729;
-  --purple: #9b7bff;
-  --blue: #55b8ff;
-  --text: #f4f5ff;
-  --muted: #a3acc1;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'Inter', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.7;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.container {
-  width: 88%;
-  max-width: 1150px;
-  margin: auto;
-}
-
-/* NAVIGATION */
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(8,11,22,.92);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid #202942;
-}
-
-.navbar {
-  min-height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: 800;
-  color: var(--purple);
-}
-
-.nav-links {
-  display: flex;
-  gap: 30px;
-  list-style: none;
-}
-
-.nav-links a {
-  font-size: 13px;
-  color: var(--muted);
-  transition: .3s;
-}
-
-.nav-links a:hover {
-  color: var(--blue);
-}
-
-.menu-btn {
-  display: none;
-  background: none;
-  color: white;
-  border: none;
-  font-size: 26px;
-  cursor: pointer;
-}
-
-/* HERO */
-
-.hero {
-  min-height: 570px;
-  display: flex;
-  align-items: center;
-  background:
-    radial-gradient(ellipse at 80% 30%, #44308035, transparent 45%),
-    radial-gradient(ellipse at 10% 80%, #1473b525, transparent 40%);
-}
-
-.hero-content {
-  max-width: 780px;
-  padding: 95px 0;
-}
-
-.tag {
-  display: inline-block;
-  color: #b9a5ff;
-  border: 1px solid #6550a8;
-  background: #8b5cf620;
-  border-radius: 30px;
-  padding: 7px 17px;
-  font-size: 12px;
-  margin-bottom: 25px;
-}
-
-.hero h1 {
-  font-size: clamp(38px, 7vw, 68px);
-  line-height: 1.13;
-  font-weight: 800;
-  letter-spacing: -2px;
-}
-
-.gradient {
-  background: linear-gradient(90deg, #a58aff, #56c5ff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero p {
-  max-width: 650px;
-  margin: 25px 0;
-  color: var(--muted);
-  font-size: 16px;
-}
-
-.buttons {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-top: 30px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 13px 23px;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 700;
-  transition: .3s;
-}
-
-.primary {
-  background: linear-gradient(100deg, #8b5cf6, #368eea);
-  color: white;
-}
-
-.secondary {
-  border: 1px solid #46516b;
-  color: white;
-}
-
-.btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px #7555db35;
-}
-
-/* COMMON SECTIONS */
-
-section {
-  padding: 85px 0;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.section-heading small {
-  color: var(--purple);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-weight: 700;
-  font-size: 11px;
-}
-
-.section-heading h2 {
-  font-size: 34px;
-  margin-top: 8px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* ABOUT */
-
-.about-box {
-  max-width: 850px;
-  margin: auto;
-  background: var(--card);
-  border: 1px solid #28334d;
-  padding: 35px;
-  border-radius: 16px;
-}
-
-.about-box p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.about-box strong {
-  color: white;
-}
-
-/* SKILLS */
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 17px;
-}
-
-.skill-card {
-  background: var(--card);
-  border: 1px solid #28334d;
-  padding: 23px 15px;
-  border-radius: 13px;
-  text-align: center;
-  transition: .3s;
-}
-
-.skill-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--purple);
-}
-
-.skill-icon {
-  font-size: 29px;
-  margin-bottom: 9px;
-}
-
-.skill-card h3 {
-  font-size: 14px;
-}
-
-.skill-card p {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-/* PROJECTS */
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-
-.project-card {
-  background: var(--card);
-  border: 1px solid #28334d;
-  border-radius: 16px;
-  padding: 29px;
-  transition: .3s;
-}
-
-.project-card:hover {
-  transform: translateY(-7px);
-  border-color: var(--blue);
-}
-
-.project-number {
-  font-size: 35px;
-  font-weight: 800;
-  color: #8d76df;
-  opacity: .8;
-}
-
-.project-card h3 {
-  font-size: 20px;
-  margin: 10px 0;
-}
-
-.project-card p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.project-card ul {
-  padding-left: 20px;
-  margin: 16px 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.project-card li {
-  margin-bottom: 6px;
-}
-
-.tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-.tech span {
-  background: #202943;
-  color: #a9cfff;
-  padding: 5px 10px;
-  border-radius: 5px;
-  font-size: 10px;
-}
-
-/* EDUCATION AND INTERNSHIPS */
-
-.timeline {
-  max-width: 780px;
-  margin: auto;
-  border-left: 2px solid #6751a7;
-  padding-left: 28px;
-}
-
-.timeline-item {
-  position: relative;
-  background: var(--card);
-  border: 1px solid #28334d;
-  border-radius: 12px;
-  padding: 22px;
-  margin-bottom: 23px;
-}
-
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: -37px;
-  top: 26px;
-  height: 14px;
-  width: 14px;
-  border-radius: 50%;
-  background: var(--purple);
-  box-shadow: 0 0 15px var(--purple);
-}
-
-.timeline-item h3 {
-  font-size: 16px;
-}
-
-.timeline-item .date {
-  color: var(--blue);
-  font-size: 12px;
-}
-
-.timeline-item p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 5px;
-}
-
-/* CONTACT */
-
-.contact-box {
-  text-align: center;
-  background: linear-gradient(120deg, #29204d, #122c4b);
-  padding: 48px 25px;
-  border-radius: 18px;
-  border: 1px solid #55438b;
-}
-
-.contact-box p {
-  color: #c1c9dc;
-  font-size: 14px;
-  margin: 13px 0 25px;
-}
-
-.social-links {
-  display: flex;
-  justify-content: center;
-  gap: 13px;
-  flex-wrap: wrap;
-}
-
-.social-links a {
-  padding: 10px 18px;
-  border: 1px solid #7784a5;
-  border-radius: 8px;
-  font-size: 12px;
-  transition: .3s;
-}
-
-.social-links a:hover {
-  background: #ffffff20;
-  border-color: white;
-}
-
-footer {
-  border-top: 1px solid #202942;
-  text-align: center;
-  padding: 25px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 768px) {
-  .menu-btn { display: block; }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 75px;
-    left: 0;
-    width: 100%;
-    background: #111729;
-    flex-direction: column;
-    padding: 25px;
-    gap: 18px;
-  }
-
-  .nav-links.active { display: flex; }
-
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero h1 { letter-spacing: -1px; }
-
-  section { padding: 65px 0; }
-
-  .about-box { padding: 23px; }
-}
-
-@media(max-width: 400px) {
-  .container { width: 92%; }
-  .skills-grid { grid-template-columns: 1fr 1fr; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kalyani Landge - Information Technology Engineer, Java Developer and Full Stack Developer.">
+  <title>Kalyani Landge | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080d1b;
+      --surface: #111a2e;
+      --surface2: #17233b;
+      --text: #f4f7ff;
+      --muted: #a8b3c9;
+      --primary: #8b7cff;
+      --secondary: #38d6c5;
+      --border: rgba(255,255,255,.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(8,13,27,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 27px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--secondary);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      padding: 90px 0;
+      background:
+        radial-gradient(circle at 85% 25%, rgba(139,124,255,.18), transparent 30%),
+        radial-gradient(circle at 10% 80%, rgba(56,214,197,.1), transparent 30%);
+    }
+
+    .hero-content {
+      max-width: 780px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 15px;
+      border: 1px solid rgba(56,214,197,.4);
+      color: var(--secondary);
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 68px);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero h2 {
+      font-size: clamp(19px, 3vw, 27px);
+      color: var(--secondary);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 23px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #7160f2;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* COMMON SECTIONS */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .section-title h2 span {
+      color: var(--primary);
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 17px;
+    }
+
+    .about-card {
+      background: var(--surface);
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .about-card h3 {
+      color: var(--secondary);
+      margin-bottom: 15px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    /* SKILLS */
+    #skills {
+      background: #0b1222;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 25px;
+      border-radius: 14px;
+      transition: .3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+
+    .skill-card h3 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: var(--secondary);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-tags span,
+    .tech-stack span {
+      background: var(--surface2);
+      color: #dce4f8;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      transition: .3s;
+      min-width: 0;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+      box-shadow: 0 15px 35px rgba(0,0,0,.2);
+    }
+
+    .project-number {
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .project-card h3 {
+      font-size: 21px;
+      margin-bottom: 13px;
+      line-height: 1.4;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .project-status {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      color: var(--secondary);
+      background: rgba(56,214,197,.1);
+      border: 1px solid rgba(56,214,197,.25);
+      padding: 5px 10px;
+      border-radius: 20px;
+      margin-top: 18px;
+    }
+
+    /* EDUCATION */
+    #education {
+      background: #0b1222;
+    }
+
+    .education-list {
+      max-width: 800px;
+      margin: auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .education-card {
+      background: var(--surface);
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+    }
+
+    .education-card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .education-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .education-card .score {
+      color: var(--secondary);
+      font-weight: 600;
+      margin-top: 7px;
+    }
+
+    /* EXPERIENCE */
+    .experience-card {
+      max-width: 800px;
+      margin: auto;
+      background: var(--surface);
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .experience-card h3 {
+      color: var(--secondary);
+      margin-bottom: 8px;
+    }
+
+    .experience-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    /* CONTACT */
+    .contact-card {
+      max-width: 700px;
+      margin: auto;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 25px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 10px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 800px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--surface);
+        flex-direction: column;
+        padding: 22px 5%;
+        gap: 18px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 90px 0;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2 {
+        font-size: 28px;
+      }
+
+      .contact-card {
+        padding: 30px 18px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<nav>
-  <div class="container navbar">
-    <a href="#home" class="logo">KL.</a>
+  <!-- NAVIGATION -->
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">Kalyani.</a>
 
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu">☰</button>
 
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home" onclick="closeMenu()">Home</a></li>
-      <li><a href="#about" onclick="closeMenu()">About</a></li>
-      <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
-      <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
-      <li><a href="#education" onclick="closeMenu()">Education</a></li>
-      <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
-    </ul>
-  </div>
-</nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<!-- HERO -->
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="tag">Information Technology Engineering Student</span>
 
-<header class="hero" id="home">
-  <div class="container">
-    <div class="hero-content">
-      <span class="tag">✦ INFORMATION TECHNOLOGY ENGINEERING STUDENT</span>
+          <h1>Hello, I'm <span>Kalyani Landge</span></h1>
 
-      <h1>
-        Hi, I'm <span class="gradient">Kalyani Landge</span>
-      </h1>
+          <h2>Java Developer | Full Stack Developer</h2>
 
-      <h2 style="font-size:20px; margin-top:12px;">
-        Aspiring Software Developer
-      </h2>
+          <p>
+            I am a passionate Information Technology student interested in
+            software development, Java programming and building practical
+            technology solutions. I enjoy learning new technologies and
+            solving real-world problems through programming.
+          </p>
 
-      <p>
-        Passionate about building practical software applications
-        and exploring Java development, web technologies and
-        problem-solving. Always learning, improving and creating.
-      </p>
-
-      <div class="buttons">
-        <a href="#projects" class="btn primary">Explore My Projects ↗</a>
-        <a href="#contact" class="btn secondary">Let's Connect</a>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main>
-
-<!-- ABOUT -->
-
-<section id="about">
-  <div class="container">
-    <div class="section-heading">
-      <small>Get to know me</small>
-      <h2>About Me</h2>
-      <p>A little introduction about my journey.</p>
-    </div>
-
-    <div class="about-box">
-      <p>
-        Hello! I'm <strong>Kalyani Landge</strong>, currently pursuing
-        a Bachelor of Engineering in Information Technology at
-        <strong>Amrutvahini College of Engineering, Sangamner</strong>.
-      </p>
-      <br>
-      <p>
-        I have completed my Diploma in Computer Technology with
-        <strong>88%</strong>. I have a foundation in Java, Python,
-        web development, database management and computer science
-        fundamentals.
-      </p>
-      <br>
-      <p>
-        I enjoy learning new technologies, developing applications
-        and improving my problem-solving abilities. My goal is to
-        grow as a software developer and contribute to meaningful
-        technology projects.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-
-<section id="skills">
-  <div class="container">
-    <div class="section-heading">
-      <small>What I work with</small>
-      <h2>Technical Skills</h2>
-      <p>Technologies and concepts I have learned.</p>
-    </div>
-
-    <div class="skills-grid">
-
-      <div class="skill-card">
-        <div class="skill-icon">☕</div>
-        <h3>Java</h3>
-        <p>Programming Language</p>
-      </div>
-
-      
-      <div class="skill-card">
-        <div class="skill-icon">🌐</div>
-        <h3>HTML & CSS</h3>
-        <p>Web Development</p>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-icon">⚙️</div>
-        <h3>Django</h3>
-        <p>Web Framework</p>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-icon">🗄️</div>
-        <h3>MySQL</h3>
-        <p>Database Management</p>
-      </div>
-
-  
-
-      <div class="skill-card">
-        <div class="skill-icon">🔧</div>
-        <h3>Git & GitHub</h3>
-        <p>Version Control</p>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-icon">🧠</div>
-        <h3>OOP</h3>
-        <p>Core Concepts</p>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-icon">📊</div>
-        <h3>DSA</h3>
-        <p>Problem Solving</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-
-<section id="projects">
-  <div class="container">
-    <div class="section-heading">
-      <small>What I have built</small>
-      <h2>Academic Projects</h2>
-      <p>Some of my academic development work.</p>
-    </div>
-
-    <div class="projects-grid">
-
-      <article class="project-card">
-        <div class="project-number">01</div>
-        <h3>Digital Wallet for School Students</h3>
-        <p>
-          Developed a secure web-based digital wallet application
-          to support online school fee payments and student
-          transactions.
-        </p>
-        <ul>
-          <li>Implemented user authentication.</li>
-          <li>Developed wallet management features.</li>
-          <li>Added transaction history functionality.</li>
-        </ul>
-        <div class="tech">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>Django</span>
-          <span>MySQL</span>
+          <div class="buttons">
+            <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <article class="project-card">
-        <div class="project-number">02</div>
-        <h3>Smart Ration Distribution System</h3>
-        <p>
-          Developed an Android application to simplify the public
-          ration distribution process and improve its management.
-        </p>
-        <ul>
-          <li>Implemented user authentication.</li>
-          <li>Integrated Firebase for real-time database management.</li>
-          <li>Used Java for Android application development.</li>
-        </ul>
-        <div class="tech">
-          <span>Android</span>
-          <span>Java</span>
-          <span>MySQL</span>
-          
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>About <span>Me</span></h2>
+          <p>Get to know me and my interests.</p>
         </div>
-      </article>
-      <article class="project-card">
-  <div class="project-number">03</div>
 
-  <h3>Telecom Fraud Intelligence Engine Using Hypergraph</h3>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              I am currently pursuing a Bachelor of Engineering in Information
+              Technology at Amrutvahini College of Engineering, Sangamner.
+            </p>
 
-  <p>
-    Developing an intelligent telecom fraud detection system
-    that analyzes Call Detail Records (CDRs) and relationships
-    among telecom entities to identify suspicious activities
-    and potential fraud patterns.
-  </p>
+            <p>
+              I have completed a Diploma in Computer Technology with 88%.
+              My academic journey has helped me develop a foundation in
+              programming, databases and software development.
+            </p>
 
-  <ul>
-    <li>Generating synthetic telecom CDR data for analysis.</li>
-    <li>Building hypergraph-based relationships between users,
-        SIM cards, devices, IMEI numbers and locations.</li>
-    <li>Exploring real-time data processing using Apache Kafka.</li>
-    <li>Identifying suspicious telecom activities and providing
-        evidence to support fraud analysis.</li>
-  </ul>
+            <p>
+              I am interested in Java development, full-stack development,
+              problem-solving and learning modern technologies. I believe in
+              continuous learning and improving my technical and communication
+              skills.
+            </p>
+          </div>
 
-  <div class="tech">
-    <span>Python</span>
-    <span>Machine Learning</span>
-    <span>Hypergraph Neural Networks</span>
-    <span>React.js</span>
-    <span>FastAPI</span>
-    <span>MySQL</span>
-    <span>Apache Kafka</span>
-  </div>
-
-  <p style="margin-top:18px;color:#a58aff;font-weight:600;">
-    🚀 Final Year Project | Currently in Development
-  </p>
-</article>
-
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-
-<section id="education">
-  <div class="container">
-    <div class="section-heading">
-      <small>My academic journey</small>
-      <h2>Education</h2>
-    </div>
-
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <h3>Bachelor of Engineering – Information Technology</h3>
-        <div class="date">2024 – 2027 | Pursuing</div>
-        <p>Amrutvahini College of Engineering, Sangamner</p>
-        <p>Savitribai Phule Pune University</p>
-        <p>SE: 8.66 SGPA | TE: 9.50 SGPA</p>
+          <div class="about-card">
+            <h3>Quick Information</h3>
+            <p><strong>Degree:</strong> B.E. Information Technology</p>
+            <p><strong>College:</strong> Amrutvahini College of Engineering</p>
+            <p><strong>Graduation:</strong> 2027</p>
+            <p><strong>Diploma:</strong> Computer Technology</p>
+            <p><strong>Diploma Score:</strong> 88%</p>
+            <p><strong>Career Interest:</strong> Software Development</p>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="timeline-item">
-        <h3>Diploma – Computer Technology</h3>
-        <div class="date">2021 – 2024</div>
-        <p>Amrutvahini College of Polytechnic, Sangamner</p>
-        <p>MSBTE | 88.00%</p>
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-title">
+          <h2>My <span>Skills</span></h2>
+          <p>Technologies and concepts I have worked with or studied.</p>
+        </div>
+
+        <div class="skills-grid">
+
+          <div class="skill-card">
+            <h3>Programming Languages</h3>
+            <div class="skill-tags">
+              <span>Java</span>
+              <span>JavaScript</span>
+              <span>C++</span>
+              <span>Python</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Web Technologies</h3>
+            <div class="skill-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>React.js</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Database</h3>
+            <div class="skill-tags">
+              <span>MySQL</span>
+              <span>SQL</span>
+              <span>Firebase</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Core Concepts</h3>
+            <div class="skill-tags">
+              <span>OOP</span>
+              <span>Data Structures</span>
+              <span>DBMS</span>
+              <span>Exception Handling</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Tools & Technologies</h3>
+            <div class="skill-tags">
+              <span>Git</span>
+              <span>GitHub</span>
+              <span>VS Code</span>
+              <span>Android Studio</span>
+              <span>FastAPI</span>
+              <span>Apache Kafka</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Professional Skills</h3>
+            <div class="skill-tags">
+              <span>Teamwork</span>
+              <span>Communication</span>
+              <span>Adaptability</span>
+              <span>Time Management</span>
+              <span>Quick Learning</span>
+            </div>
+          </div>
+
+        </div>
       </div>
+    </section>
 
-      <div class="timeline-item">
-        <h3>Secondary School Certificate</h3>
-        <div class="date">2020 – 2021</div>
-        <p>Adarsh English School, Wadgaon Landga</p>
-        <p>Maharashtra State Board | 94.20%</p>
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-title">
+          <h2>My <span>Projects</span></h2>
+          <p>Academic and practical software development projects.</p>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- PROJECT 1 -->
+          <article class="project-card">
+            <div class="project-number">PROJECT 01</div>
+
+            <h3>Digital Wallet for School Students</h3>
+
+            <p>
+              A digital wallet application designed to support cashless
+              transactions for school students. The project focuses on
+              simplifying digital payments and managing student wallet
+              information through a web-based system.
+            </p>
+
+            <div class="tech-stack">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>Django</span>
+              <span>Python</span>
+              <span>MySQL</span>
+            </div>
+
+            <span class="project-status">Academic Project</span>
+          </article>
+
+          <!-- PROJECT 2 -->
+          <article class="project-card">
+            <div class="project-number">PROJECT 02</div>
+
+            <h3>Smart Ration Distribution System</h3>
+
+            <p>
+              An Android-based application concept for improving the ration
+              distribution process. It focuses on digital management of
+              ration-related information and improving transparency in
+              distribution.
+            </p>
+
+            <div class="tech-stack">
+              <span>Java</span>
+              <span>Android</span>
+              <span>MySQL</span>
+              <span>Firebase</span>
+            </div>
+
+            <span class="project-status">Academic Project</span>
+          </article>
+
+          <!-- PROJECT 3 -->
+          <article class="project-card">
+            <div class="project-number">PROJECT 03</div>
+
+            <h3>Telecom Fraud Intelligence Engine Using Hypergraph</h3>
+
+            <p>
+              A final-year project focused on identifying suspicious
+              telecommunications activities using relationships between
+              customers, SIM cards, IMEI numbers, devices, towers and locations.
+              The proposed system aims to analyze telecom call detail records
+              and highlight suspicious patterns to support fraud investigation.
+            </p>
+
+            <div class="tech-stack">
+              <span>Python</span>
+              <span>Machine Learning</span>
+              <span>Hypergraph</span>
+              <span>React.js</span>
+              <span>FastAPI</span>
+              <span>MySQL</span>
+              <span>Apache Kafka</span>
+            </div>
+
+            <span class="project-status">Final Year Project | In Development</span>
+          </article>
+
+        </div>
       </div>
+    </section>
 
-    </div>
-  </div>
-</section>
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="container">
+        <div class="section-title">
+          <h2>My <span>Education</span></h2>
+          <p>My academic background.</p>
+        </div>
 
-<!-- INTERNSHIPS -->
+        <div class="education-list">
 
-<section id="internships">
-  <div class="container">
-    <div class="section-heading">
-      <small>Practical exposure</small>
-      <h2>Internship Training</h2>
-    </div>
+          <div class="education-card">
+            <h3>Bachelor of Engineering - Information Technology</h3>
+            <p>Amrutvahini College of Engineering, Sangamner</p>
+            <p>Savitribai Phule Pune University (SPPU)</p>
+            <p>2024 - 2027 | Pursuing</p>
+          </div>
 
-    <div class="timeline">
+          <div class="education-card">
+            <h3>Diploma - Computer Technology</h3>
+            <p>Amrutvahini College of Polytechnic, Sangamner</p>
+            <p>2021 - 2024</p>
+            <p class="score">Percentage: 88% | Distinction</p>
+          </div>
 
-      <div class="timeline-item">
-        <h3>Full Stack Web Development Intern</h3>
-        <div class="date">2026 | 1 Month</div>
-        <p>EY Foundation Internship Program</p>
-        <p>
-          Completed structured training in full-stack web development
-          using AI-powered tools and modern development practices.
-          Gained exposure to frontend, backend, databases, Git and GitHub.
-        </p>
+          <div class="education-card">
+            <h3>Secondary School Certificate (SSC)</h3>
+            <p>Adarsh English School, Wadgaon Landga</p>
+            <p>2020 - 2021</p>
+            <p class="score">Percentage: 94.20% | Distinction</p>
+          </div>
+
+        </div>
       </div>
+    </section>
 
-      <div class="timeline-item">
-        <h3>Web Developer Intern</h3>
-        <div class="date">2023 | 1 Month</div>
-        <p>Sumago Infotech Internship Program</p>
-        <p>
-          Completed structured training in Python programming
-          and Django web development, focusing on dynamic
-          and database-driven applications.
-        </p>
+    <!-- EXPERIENCE & INTERNSHIPS -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-title">
+          <h2>Internship <span>Experience</span></h2>
+          <p>Learning through practical exposure.</p>
+        </div>
+
+        <div class="experience-card">
+          <h3>Python / Django Internship</h3>
+          <p>Sumago Infotech | 2023</p>
+          <p>
+            Gained exposure to Python programming and Django web development
+            concepts through internship training.
+          </p>
+
+          <h3>Full Stack Development Internship</h3>
+          <p>EY Foundation | 2026</p>
+          <p>
+            Gained learning exposure to full-stack development concepts and
+            web application technologies.
+          </p>
+        </div>
       </div>
+    </section>
 
-    </div>
-  </div>
-</section>
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>Get In <span>Touch</span></h2>
+          <p>Let's connect and discuss opportunities.</p>
+        </div>
 
-<!-- CERTIFICATION -->
+        <div class="contact-card">
+          <h2>Have an opportunity?</h2>
 
-<section id="certifications">
-  <div class="container">
-    <div class="section-heading">
-      <small>Continuous learning</small>
-      <h2>Certifications</h2>
-    </div>
+          <p>
+            I am interested in learning, collaborating and exploring
+            opportunities in software development.
+          </p>
 
-    <div class="about-box">
-      <h3>Database Management Systems (DBMS)</h3>
-      <p>NPTEL | January – March 2025</p>
-    </div>
-  </div>
-</section>
+          <div class="contact-links">
+            <a class="btn btn-primary"
+               href="mailto:landgekalyani2006@gmail.com">
+              Email Me
+            </a>
 
-<!-- CONTACT -->
+            <a class="btn btn-outline"
+               href="https://www.linkedin.com/in/landgekalyani/"
+               target="_blank"
+               rel="noopener noreferrer">
+              LinkedIn
+            </a>
 
-<section id="contact">
-  <div class="container">
-    <div class="contact-box">
-      <div class="section-heading" style="margin-bottom:10px;">
-        <small>Get in touch</small>
-        <h2>Let's Connect!</h2>
+            <a class="btn btn-outline"
+               href="https://github.com/Kalyani-192006"
+               target="_blank"
+               rel="noopener noreferrer">
+              GitHub
+            </a>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <p>
-        I'm open to learning opportunities, collaborations
-        and entry-level software development opportunities.
-        Feel free to connect with me.
-      </p>
+  </main>
 
-      <div class="social-links">
-        <a href="https://github.com/Kalyani-192006"
-           target="_blank" rel="noopener">GitHub ↗</a>
+  <!-- FOOTER -->
+  <footer>
+    <p>© <span id="year"></span> Kalyani Landge. All Rights Reserved.</p>
+    <p>Designed and developed with HTML, CSS and JavaScript.</p>
+  </footer>
 
-        <a href="https://www.linkedin.com/in/landgekalyani/"
-           target="_blank" rel="noopener">LinkedIn ↗</a>
+  <!-- JAVASCRIPT -->
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
 
-        <a href="mailto:landgekalyani2006@gmail.com">
-           Email Me ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
+    menuBtn.addEventListener("click", function () {
+      navLinks.classList.toggle("active");
 
-</main>
+      menuBtn.textContent = navLinks.classList.contains("active")
+        ? "✕"
+        : "☰";
+    });
 
-<footer>
-  <p>Designed & Built by Kalyani Landge</p>
-  <p>© <span id="year"></span> All Rights Reserved.</p>
-</footer>
+    // Close mobile menu after clicking a link
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+      });
+    });
 
-<script>
-function toggleMenu() {
-  document.getElementById("navLinks").classList.toggle("active");
-}
-
-function closeMenu() {
-  document.getElementById("navLinks").classList.remove("active");
-}
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-</script>
+    // Automatically update footer year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 
 </body>
 </html>
